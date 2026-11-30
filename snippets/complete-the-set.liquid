@@ -4,8 +4,8 @@
   (e.g. on a sleeper: Sleep Bag first, then Swaddle). Each row has a size picker and an Add button
   that adds to cart over AJAX and opens the cart drawer.
   Params: product, keywords (comma list), max (number)
-  Tracking: adds carry hidden line item property _source = "Complete the set" (cart hides _ props);
-  Clarity tag cts_shown=yes when rendered, event cts_add + tag cts_added=yes on a successful add.
+  Tracking (Clarity only, nothing is added to the cart or order): tag cts_shown=yes when rendered,
+  event cts_add + tag cts_added=yes on a successful add.
 {%- endcomment -%}
 {%- liquid
   assign cts_design = product.metafields.custom.design.value
@@ -57,7 +57,6 @@
                   </select>
                 {%- endif -%}
                 <input type="hidden" name="quantity" value="1">
-                <input type="hidden" name="properties[_source]" value="Complete the set">
                 <button type="submit" class="cts__add">{% if is_fr %}Ajouter{% else %}Add{% endif %}</button>
               </form>
             </div>
