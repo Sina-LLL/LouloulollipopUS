@@ -1,0 +1,112 @@
+{%- comment -%}
+  "Complete the set" under Add to Cart: up to 2 in-stock products in the SAME print (custom.design ->
+  design_collection) from other product lines, picked in the order of the keyword list
+  (e.g. on a sleeper: Sleep Bag first, then Swaddle). Each row has a size picker and an Add button
+  that adds to cart over AJAX and opens the cart drawer.
+  Params: product, keywords (comma list), max (number)
+  Tracking: adds carry hidden line item property _source = "Complete the set" (cart hides _ props);
+  Clarity tag cts_shown=yes when rendered, event cts_add + tag cts_added=yes on a successful add.
+{%- endcomment -%}
+{%- liquid
+  assign cts_design = product.metafields.custom.design.value
+  assign cts_coll = cts_design.design_collection.value
+  assign cur_pt = product.metafields.custom.product_template.value
+  assign cur_label = cur_pt.product_type.value | default: '' | downcase
+  assign kws = keywords | split: ','
+  assign picked = ','
+  assign picks = 0
+  assign is_fr = false
+  if request.locale.iso_code == 'fr'
+    assign is_fr = true
+  endif
+-%}
+{%- if cts_coll and cts_coll.products_count > 1 -%}
+  {%- capture cts_rows -%}
+    {%- for kw in kws -%}
+      {%- if picks >= max -%}{%- break -%}{%- endif -%}
+      {%- assign k = kw | strip | downcase -%}
+      {%- if k == blank or cur_label contains k -%}{%- continue -%}{%- endif -%}
+      {%- for p in cts_coll.products -%}
+        {%- if p.id == product.id or p.available == false -%}{%- continue -%}{%- endif -%}
+        {%- assign ppt = p.metafields.custom.product_template.value -%}
+        {%- assign pl = ppt.product_type.value | default: '' | downcase -%}
+        {%- assign pprobe = ',' | append: p.id | append: ',' -%}
+        {%- if pl contains k -%}{%- unless picked contains pprobe -%}
+          {%- assign picked = picked | append: p.id | append: ',' -%}
+          {%- assign picks = picks | plus: 1 -%}
+          {%- assign first_avail = p.selected_or_first_available_variant -%}
+          <li class="cts__item">
+            <a class="cts__img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+              {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '96px', alt: '' }}{%- endif -%}
+              {%- render 'product-label', product: p, cheapest_variant: first_avail -%}
+            </a>
+            <div class="cts__info">
+              <a class="cts__title" href="{{ p.url }}">{{ ppt.product_type.value | default: p.title | escape }}</a>
+              <span class="cts__price">
+                {%- if first_avail.compare_at_price > first_avail.price -%}<s>{{ first_avail.compare_at_price | money }}</s> {% endif -%}
+                {{ first_avail.price | money }}
+              </span>
+              <form class="cts__form" action="{{ routes.cart_add_url }}" method="post" data-cts-form>
+                {%- if p.has_only_default_variant -%}
+                  <input type="hidden" name="id" value="{{ first_avail.id }}">
+                {%- else -%}
+                  <select name="id" class="cts__select" aria-label="{{ p.options.first | escape }}">
+                    {%- for v in p.variants -%}
+                      {%- if v.available -%}<option value="{{ v.id }}"{% if v.id == first_avail.id %} selected{% endif %}>{{ v.title | escape }}</option>{%- endif -%}
+                    {%- endfor -%}
+                  </select>
+                {%- endif -%}
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="properties[_source]" value="Complete the set">
+                <button type="submit" class="cts__add">{% if is_fr %}Ajouter{% else %}Add{% endif %}</button>
+              </form>
+            </div>
+          </li>
+          {%- break -%}
+        {%- endunless -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if picks > 0 -%}
+    <div class="cts">
+      <p class="cts__heading">{% if is_fr %}Complétez l'ensemble{% else %}Complete the set{% endif %}</p>
+      <ul class="cts__list" role="list">{{ cts_rows }}</ul>
+    </div>
+    <script>
+      (function () {
+        if (window.__ctsBound) return;
+        window.__ctsBound = true;
+        if (typeof window.clarity === 'function') { window.clarity('set', 'cts_shown', 'yes'); }
+        document.addEventListener('submit', function (e) {
+          var form = e.target.closest('[data-cts-form]');
+          if (!form) return;
+          e.preventDefault();
+          var btn = form.querySelector('.cts__add');
+          btn.disabled = true;
+          btn.classList.add('is-loading');
+          fetch(window.theme && theme.routes && theme.routes.cartAdd ? theme.routes.cartAdd : '/cart/add.js', {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' },
+            body: new FormData(form)
+          }).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+          }).then(function () {
+            document.dispatchEvent(new CustomEvent('on:cart:change', { bubbles: true }));
+            var drawer = document.querySelector('.js-cart-drawer');
+            if (drawer && typeof drawer.open === 'function') { drawer.open(); }
+            btn.classList.add('is-success');
+            if (typeof window.clarity === 'function') { window.clarity('event', 'cts_add'); window.clarity('set', 'cts_added', 'yes'); }
+          }).catch(function () {
+            btn.classList.add('is-error');
+          }).finally(function () {
+            btn.disabled = false;
+            btn.classList.remove('is-loading');
+            setTimeout(function () { btn.classList.remove('is-success', 'is-error'); }, 2000);
+          });
+        });
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

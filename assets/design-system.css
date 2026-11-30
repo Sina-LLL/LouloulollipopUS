@@ -2929,3 +2929,45 @@ h2.bundle-product-title {
 }
 .ll-size-nudge { animation: ll-size-nudge 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
 @media (prefers-reduced-motion: reduce) { .ll-size-nudge { animation: none; } }
+
+/* ==========================================================================
+   PDP: Complete the set (snippets/complete-the-set.liquid)
+   ========================================================================== */
+.cts { margin-top: 20px; padding: 16px 0; border-top: 1px solid rgba(106,139,149,.25); border-bottom: 1px solid rgba(106,139,149,.25); }
+.cts__heading { font-weight: 600; font-size: 15px; margin: 0 0 10px; color: #1d1d1d; }
+.cts__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cts__item { display: flex; gap: 12px; align-items: center; }
+.cts__img { flex: 0 0 96px; width: 96px; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: #f1f1ef; }
+.cts__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cts__item { align-items: flex-start; }
+.cts__info { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
+.cts__title { font-size: 14px; font-weight: 600; color: #1d1d1d; text-decoration: none; }
+.cts__price { font-size: 13px; color: #4a4a4a; grid-column: 1; }
+.cts__price s { color: #8a8a8a; margin-right: 2px; }
+.cts__form { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.cts .cts__select {
+  flex: 0 0 auto; width: auto; min-width: 110px; max-width: 170px; height: 38px; margin: 0;
+  padding: 0 34px 0 12px; border-radius: 8px; border: 1px solid rgba(106,139,149,.5); font-size: 13px; line-height: 36px;
+  -webkit-appearance: none; appearance: none; background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234f676e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 12px;
+}
+.cts__add {
+  flex: 0 0 auto; height: 38px; padding: 0 16px; border-radius: 8px; border: 0; cursor: pointer;
+  background: #6a8b95; color: #faf9f6; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+}
+.cts__add:hover { background: #59757d; }
+.cts__add.is-loading { opacity: .6; }
+.cts__add.is-success { background: #4f8a5b; }
+.cts__add.is-error { background: #db3f30; }
+
+/* Complete the set: sale / Black Friday badges on the thumbnail */
+.cts__img { position: relative; }
+.cts__img .product-label-container {
+  position: absolute; top: 5px; left: 5px; right: 5px; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; pointer-events: none;
+}
+.cts__img .product-label { margin: 0; font-size: 9px; line-height: 1; letter-spacing: .02em; }
+.cts__img .product-label > span { display: inline-block; padding: 3px 5px; font-size: 9px; line-height: 1.1; white-space: nowrap; }
+.cts__img .product-label--new-in { display: none; }
+.cts__img .product-label--sale > span { font-size: 11px; padding: 4px 7px; }

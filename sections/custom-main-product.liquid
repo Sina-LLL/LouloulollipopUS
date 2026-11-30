@@ -658,6 +658,9 @@
                 {% render 'pickup-availability', current_variant: current_variant %}
               {%- endif -%}
             </buy-buttons>
+            {%- if section.settings.cts_enable -%}
+              {% render 'complete-the-set', product: product, keywords: section.settings.cts_keywords, max: 3 %}
+            {%- endif -%}
 
           {% when 'inventory-level' %}
             <div {% unless block.settings.show_in_quickbuy %}class="not-in-quickbuy"{% endunless %} {{ block.shopify_attributes }}>
@@ -1482,6 +1485,24 @@
   "name": "Custom Product pages",
   "class": "section-main-product page-section-spacing page-section-spacing--no-top-mobile",
   "settings": [
+    {
+      "type": "header",
+      "content": "Complete the set"
+    },
+    {
+      "type": "checkbox",
+      "id": "cts_enable",
+      "label": "Show Complete the set",
+      "info": "Up to 3 in-stock products in the same print (from the design metaobject's print collection), shown under Add to Cart.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cts_keywords",
+      "label": "Complete the set: product lines in priority order",
+      "info": "Comma separated. The product's own line is skipped.",
+      "default": "Sleep Bag, Sleeper, Swaddle, Pajama, Quilt, Crib Sheet"
+    },
     {
       "type": "checkbox",
       "id": "show_breadcrumbs",
