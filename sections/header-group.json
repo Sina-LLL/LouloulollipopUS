@@ -67,7 +67,7 @@
         "announcement_holiday": {
           "type": "announcement",
           "settings": {
-            "text": "<a href=\"/pages/holiday-gift-guide\" title=\"Holiday Gift Guide\">Holiday Gift Guide + shipping deadlines</a>",
+            "text": "<a href=\"/pages/holiday-gift-guide#holiday-deadlines\" title=\"Holiday shipping deadlines\">Order by Dec 14 for Christmas · Gift notes at checkout</a>",
             "show_countdown": false,
             "hide_on_end": false,
             "end_date": "",
