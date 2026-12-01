@@ -247,7 +247,7 @@
       "settings": {
         "title": "Gift sets and bundles",
         "text": "<p>Coordinated sets in one print. The easiest gift to get right.</p>",
-        "collection": "bundles-and-sets",
+        "collection": "gift-sets",
         "show_vendor": false,
         "enable_carousel": true,
         "grid": 4,
