@@ -2971,3 +2971,9 @@ h2.bundle-product-title {
 .cts__img .product-label > span { display: inline-block; padding: 3px 5px; font-size: 9px; line-height: 1.1; white-space: nowrap; }
 .cts__img .product-label--new-in { display: none; }
 .cts__img .product-label--sale > span { font-size: 11px; padding: 4px 7px; }
+
+/* Novel shoppable video in Apps sections: app shrinks its viewer (fit-content) without centring it */
+.section-apps .novel-style-embedded-viewer {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
