@@ -126,7 +126,7 @@
             "mobile_image": "shopify://shop_images/LouLouLollipopMarch2026-07311.jpg",
             "slide_link": "",
             "subheading": "Designed to Love, Gifts Made for Joy",
-            "title": "Cozy Nights Ahead",
+            "title": "Quieter Nights Ahead",
             "heading_max_width": 15,
             "title_size": 60,
             "title_size_mobile": 32,
@@ -165,7 +165,7 @@
       "type": "featured-collection",
       "name": "Featured collection",
       "settings": {
-        "title": "Comfy TENCEL™ Pajamas",
+        "title": "Matching Sets, from 0 to 6T",
         "text": "",
         "collection": "pajamas",
         "show_vendor": false,
