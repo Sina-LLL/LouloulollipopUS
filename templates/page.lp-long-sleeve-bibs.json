@@ -29,7 +29,7 @@
         "body": {
           "type": "text",
           "settings": {
-            "text": "<p>Tame the mess, with this waterproof bib that is made from recycled polyester. Tomato sauce, blueberry juice, yogurt: none of it gets through. It is multi purpose too, think art projects, sandboxes and more. The ideas for use are endless. One size fits 4 to 24 months.</p>",
+            "text": "<p>Tame the mess, with this waterproof bib that is made from recycled polyester. Tomato sauce, blueberry juice, yogurt: none of it gets through. It is multi purpose too, think art projects, sandboxes and more. The ideas for use are endless. One size fits 4 months to 3 years.</p>",
             "enlarge_text": false
           }
         },
@@ -106,7 +106,7 @@
       "type": "featured-collection",
       "settings": {
         "title": "Shop Long Sleeve Bibs",
-        "text": "<p>16 prints, refreshed seasonally. Waterproof TPU-sealed shell, soft elastic cuffs, two-snap closure. One size fits 4 to 24 months.</p>",
+        "text": "<p>16 prints, refreshed seasonally. Waterproof TPU-sealed shell, soft elastic cuffs, two-snap closure. One size fits 4 months to 3 years.</p>",
         "collection": "long-sleeve-bibs",
         "show_vendor": false,
         "enable_carousel": false,
@@ -179,7 +179,7 @@
         "body": {
           "type": "text",
           "settings": {
-            "text": "<p>Every detail on this bib is designed around what actually happens at a baby's high chair.</p><ul><li><strong>Waterproof TPU backing</strong> \u2014 sealed barrier on front and both sleeves, not a surface treatment</li><li><strong>Full sleeve coverage</strong> \u2014 cut wide at the elbow for movement, tapered at the wrist to stay in place</li><li><strong>Wide chest panel</strong> \u2014 generous coverage catches drips, purees, and BLW meals</li><li><strong>Two-snap neck closure</strong> \u2014 faster than ties or buttons, goes on and off one-handed</li><li><strong>Soft flat elastic cuffs</strong> \u2014 wide elastic holds without leaving marks on chubby arms</li><li><strong>CPSIA compliant, no lead in print or hardware</strong> \u2014 U.S. children's product safety baseline</li><li><strong>One size fits 4\u201324 months</strong> \u2014 covers the full messy feeding phase without resizing</li></ul>",
+            "text": "<p>Every detail on this bib is designed around what actually happens at a baby's high chair.</p><ul><li><strong>Waterproof TPU backing</strong> \u2014 sealed barrier on front and both sleeves, not a surface treatment</li><li><strong>Full sleeve coverage</strong> \u2014 cut wide at the elbow for movement, tapered at the wrist to stay in place</li><li><strong>Wide chest panel</strong> \u2014 generous coverage catches drips, purees, and BLW meals</li><li><strong>Two-snap neck closure</strong> \u2014 faster than ties or buttons, goes on and off one-handed</li><li><strong>Soft flat elastic cuffs</strong> \u2014 wide elastic holds without leaving marks on chubby arms</li><li><strong>CPSIA compliant, no lead in print or hardware</strong> \u2014 U.S. children's product safety baseline</li><li><strong>One size fits 4 months to 3 years</strong> \u2014 covers the full messy feeding phase without resizing</li></ul>",
             "enlarge_text": false
           }
         },
@@ -253,7 +253,7 @@
           "type": "row",
           "settings": {
             "feature": "Age range",
-            "our_value": "One size: 4\u201324 months \u2014 entire messy phase",
+            "our_value": "One size: 4 months to 3 years \u2014 entire messy phase",
             "other_value": "Often sized for infants only, outgrown by month 9"
           }
         }
@@ -370,7 +370,7 @@
           "type": "question",
           "settings": {
             "title": "What size is it?",
-            "answer": "<p>One size fits approximately 4 months through 24 months \u2014 the full puree and baby-led weaning phase. The two-snap neck closure and wide elasticized cuffs adjust to fit comfortably through the entire range without needing to resize.</p>"
+            "answer": "<p>One size fits approximately 4 months through 3 years \u2014 the full puree and baby-led weaning phase. The two-snap neck closure and wide elasticized cuffs adjust to fit comfortably through the entire range without needing to resize.</p>"
           }
         },
         "stain": {
@@ -411,14 +411,14 @@
           "type": "question",
           "settings": {
             "title": "When should I start using a long sleeve bib?",
-            "answer": "<p>Month 4 is the right time \u2014 when puree feeding starts reaching the forearms. That's when a standard short bib stops doing its job. The one-size design fits through approximately 24 months, which covers the full messy phase through baby-led weaning.</p>"
+            "answer": "<p>Month 4 is the right time \u2014 when puree feeding starts reaching the forearms. That's when a standard short bib stops doing its job. The one-size design fits through approximately 3 years, which covers the full messy phase through baby-led weaning.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
             "title": "Is the waterproofing reliable wash after wash?",
-            "answer": "<p>Yes \u2014 the TPU backing is sealed into the fabric, not a surface spray or coating. Avoid high-heat drying, which degrades TPU faster than low heat. Cold wash and low tumble dry maintains the waterproof performance through regular use for the full 4\u201324 month range.</p>"
+            "answer": "<p>Yes \u2014 the TPU backing is sealed into the fabric, not a surface spray or coating. Avoid high-heat drying, which degrades TPU faster than low heat. Cold wash and low tumble dry maintains the waterproof performance through regular use from 4 months to 3 years.</p>"
           }
         },
         "q5": {
