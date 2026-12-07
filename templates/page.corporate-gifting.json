@@ -22,68 +22,48 @@
         "eyebrow": "Corporate Gifting",
         "heading": "Baby gifts for the people you work with",
         "text": "<p>Someone on your team is about to have a baby. So is a client, probably. Celebrate their growing family with something chosen for this next chapter.</p><p>We put together Loulou Lollipop gift bundles for companies sending one gift or many: sleep, bath and feeding sets, thoughtfully coordinated gifts. Tell us who, how many and when, and we'll come back with options.</p>",
-        "deadline_text": "Certified B Corp · Women-owned and AAPI-owned · OEKO-TEX Standard 100 textiles",
+        "deadline_text": "",
         "image": "shopify://shop_images/Gift_Box_1.jpg",
         "button_label": "Start a gifting order",
         "button_link": "#gifting-form",
         "button2_label": "Explore the gift bundles",
         "button2_link": "#gift-bundles",
         "price_label": ""
-      }
-    },
-    "trust_band": {
-      "type": "logo-list",
+      },
       "blocks": {
-        "t1": {
+        "logo_t1": {
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/Certified_B_Corporation_B_Corp_Logo_2022_Black_RGB_svg.webp",
-            "image_width": 80,
-            "link": "https://www.bcorporation.net/en-us/",
-            "title": ""
+            "alt": "Certified B Corporation",
+            "height": 44,
+            "link": "https://www.bcorporation.net/en-us/"
           }
         },
-        "t2": {
+        "logo_t2": {
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/Benefits-of-Partnering-with-a-WBENC-Certified-Women-Business-Enterprise-Public-Relations-and-Marketing-Agency-feature.webp",
-            "image_width": 130,
-            "link": "https://buywomenowned.com/",
-            "title": ""
+            "alt": "Certified Women-Owned Business",
+            "height": 40,
+            "link": "https://buywomenowned.com/"
           }
         },
-        "t3": {
+        "logo_t3": {
           "type": "logo",
           "settings": {
             "image": "shopify://shop_images/OEKO_TEX.png",
-            "image_width": 80,
-            "link": "https://www.oeko-tex.com/en/",
-            "title": ""
-          }
-        },
-        "t4": {
-          "type": "logo",
-          "settings": {
-            "image": "shopify://shop_images/Good-Housekeeping-Logo.png",
-            "image_width": 130,
-            "link": "",
-            "title": ""
+            "alt": "OEKO-TEX Standard 100",
+            "height": 44,
+            "link": "https://www.oeko-tex.com/en/"
           }
         }
       },
       "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4"
-      ],
-      "settings": {
-        "title": "",
-        "enable_carousel": false,
-        "carousel_speed": 30,
-        "image_opacity": 100,
-        "color_scheme": "default"
-      }
+        "logo_t1",
+        "logo_t2",
+        "logo_t3"
+      ]
     },
     "who": {
       "type": "multi-column",
@@ -632,7 +612,6 @@
   "order": [
     "crumbs",
     "hero",
-    "trust_band",
     "who",
     "gifts_anchor",
     "gifts_intro",
