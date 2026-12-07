@@ -2984,3 +2984,10 @@ h2.bundle-product-title {
 .hgg-logos__img { width: auto; max-width: 160px; object-fit: contain; display: block; }
 .hgg-hero__inner--no-media .hgg-logos { justify-content: center; }
 @media (max-width: 767px) { .hgg-logos { gap: 20px; } }
+
+/* Corporate gifting page: one heading size for every section title (page-scoped) */
+.template-suffix-corporate-gifting .section-multi-column .hometitle,
+.template-suffix-corporate-gifting .section-rich-text h2.majortitle,
+.template-suffix-corporate-gifting .collapsible-tabs__heading,
+.template-suffix-corporate-gifting .section-contact-form h2 { font-size: var(--lll-text-h2); line-height: 1.2; font-weight: 600; text-transform: none; }
+.template-suffix-corporate-gifting .section-multi-column .hometitle { margin-bottom: 32px; }
