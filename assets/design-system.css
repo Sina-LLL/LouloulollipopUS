@@ -2977,3 +2977,10 @@ h2.bundle-product-title {
   margin-left: auto !important;
   margin-right: auto !important;
 }
+
+/* Hero certification logos (holiday-gift-guide-hero logo blocks; used on corporate-gifting) */
+.hgg-logos { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.hgg-logos__item { margin: 0; line-height: 0; }
+.hgg-logos__img { width: auto; max-width: 140px; object-fit: contain; display: block; }
+.hgg-hero__inner--no-media .hgg-logos { justify-content: center; }
+@media (max-width: 767px) { .hgg-logos { gap: 20px; } }

@@ -11,6 +11,21 @@
       {%- if section.settings.deadline_text != blank -%}
         <p class="hgg-hero__deadline">{{ section.settings.deadline_text }}</p>
       {%- endif -%}
+      {%- assign logo_blocks = section.blocks | where: 'type', 'logo' -%}
+      {%- if logo_blocks.size > 0 -%}
+        <ul class="hgg-logos" aria-label="Certifications">
+          {%- for block in logo_blocks -%}
+            {%- if block.settings.image != blank -%}
+              <li class="hgg-logos__item" {{ block.shopify_attributes }}>
+                {%- if block.settings.link != blank %}<a href="{{ block.settings.link }}" target="_blank" rel="noopener">{% endif -%}
+                {%- capture logo_style %}height: {{ block.settings.height }}px{% endcapture -%}
+                {{ block.settings.image | image_url: height: 160 | image_tag: loading: 'eager', style: logo_style, alt: block.settings.alt, class: 'hgg-logos__img' }}
+                {%- if block.settings.link != blank %}</a>{% endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
       <div class="hgg-hero__buttons">
         {%- if section.settings.button_label != blank -%}
           <a class="btn" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
@@ -19,11 +34,12 @@
           <a class="btn btn--secondary" href="{{ section.settings.button2_link | default: '#holiday-deadlines' }}">{{ section.settings.button2_label | escape }}</a>
         {%- endif -%}
       </div>
-      {%- if section.blocks.size > 0 -%}
+      {%- assign price_blocks = section.blocks | where: 'type', 'price_link' -%}
+      {%- if price_blocks.size > 0 -%}
         <nav class="hgg-price" aria-label="{{ section.settings.price_label | escape }}">
           {%- if section.settings.price_label != blank -%}<p class="hgg-price__label">{{ section.settings.price_label | escape }}</p>{%- endif -%}
           <ul class="hgg-price__list">
-            {%- for block in section.blocks -%}
+            {%- for block in price_blocks -%}
               <li {{ block.shopify_attributes }}><a class="hgg-price__pill" href="{{ block.settings.link | default: '#' }}">{{ block.settings.label | escape }}</a></li>
             {%- endfor -%}
           </ul>
@@ -59,6 +75,16 @@
       "name": "Price link",
       "settings": [
         { "type": "text", "id": "label", "label": "Label", "default": "Under $50" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo image" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "range", "id": "height", "label": "Height", "min": 24, "max": 80, "step": 2, "unit": "px", "default": 48 },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }
