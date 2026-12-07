@@ -36,7 +36,7 @@
           "settings": {
             "image": "shopify://shop_images/Certified_B_Corporation_B_Corp_Logo_2022_Black_RGB_svg.webp",
             "alt": "Certified B Corporation",
-            "height": 44,
+            "height": 64,
             "link": "https://www.bcorporation.net/en-us/"
           }
         },
@@ -45,7 +45,7 @@
           "settings": {
             "image": "shopify://shop_images/Benefits-of-Partnering-with-a-WBENC-Certified-Women-Business-Enterprise-Public-Relations-and-Marketing-Agency-feature.webp",
             "alt": "Certified Women-Owned Business",
-            "height": 40,
+            "height": 60,
             "link": "https://buywomenowned.com/"
           }
         },
@@ -54,7 +54,7 @@
           "settings": {
             "image": "shopify://shop_images/OEKO_TEX.png",
             "alt": "OEKO-TEX Standard 100",
-            "height": 44,
+            "height": 64,
             "link": "https://www.oeko-tex.com/en/"
           }
         }

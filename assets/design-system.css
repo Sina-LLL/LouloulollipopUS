@@ -2908,7 +2908,7 @@ h2.bundle-product-title {
 .hgg-card__text { margin-bottom: 16px; }
 .hgg-card__text p { margin: 0; }
 @media (max-width: 989px) {
-  .hgg-hero__inner { grid-template-columns: 1fr; gap: 28px; }
+  .hgg-hero__inner { grid-template-columns: 1fr; gap: 32px; }
   .hgg-hero__media { order: -1; }
   .hgg-hero__img { aspect-ratio: 4 / 3; }
 }
@@ -2979,8 +2979,8 @@ h2.bundle-product-title {
 }
 
 /* Hero certification logos (holiday-gift-guide-hero logo blocks; used on corporate-gifting) */
-.hgg-logos { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.hgg-logos { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; }
 .hgg-logos__item { margin: 0; line-height: 0; }
-.hgg-logos__img { width: auto; max-width: 140px; object-fit: contain; display: block; }
+.hgg-logos__img { width: auto; max-width: 160px; object-fit: contain; display: block; }
 .hgg-hero__inner--no-media .hgg-logos { justify-content: center; }
 @media (max-width: 767px) { .hgg-logos { gap: 20px; } }
