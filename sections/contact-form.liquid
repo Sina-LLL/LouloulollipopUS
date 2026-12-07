@@ -59,7 +59,7 @@
                     value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" />
 
                 {% when 'email_input' %}
-                  <label for="contact_email">{{ 'contact.form.email' | t }}</label>
+                  <label for="contact_email">{% if block.settings.label != blank %}{{ block.settings.label | escape }}{% else %}{{ 'contact.form.email' | t }}{% endif %}</label>
                   <input
                     type="email"
                     required
@@ -170,7 +170,7 @@
         </div>
 
         <div class="lightly-spaced-row">
-          <button class="btn" type="submit">{{ 'contact.form.send' | t }}</button>
+          <button class="btn" type="submit">{% if section.settings.submit_label != blank %}{{ section.settings.submit_label | escape }}{% else %}{{ 'contact.form.send' | t }}{% endif %}</button>
         </div>
 
       {% endif %}
@@ -199,6 +199,12 @@
       "type": "richtext",
       "id": "contact_text",
       "label": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button label",
+      "info": "Leave blank to use the default \"Send\"."
     },
     {
       "type": "select",
@@ -244,6 +250,12 @@
       "name": "Email input",
       "limit": 1,
       "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Leave blank to use the default \"Email\"."
+        },
         {
           "type": "paragraph",
           "content": "REQUIRED - Contact form will not work if this block is removed."
