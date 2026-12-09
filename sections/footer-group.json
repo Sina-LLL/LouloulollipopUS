@@ -91,19 +91,19 @@
             "menu": "help"
           }
         },
-        "custom_liquid_XQrHGw": {
-          "type": "custom-liquid",
+        "menu_about": {
+          "type": "menu",
           "settings": {
-            "title": "Sign up to receive exclusive offers!",
-            "code": "<p>Never miss a sale or special</p>\n<div class=\"klaviyo-form-SEVbuc\"></div>"
+            "title": "About",
+            "menu": "about"
           }
         }
       },
       "block_order": [
         "menu_aebHwa",
+        "menu_about",
         "menu_BybNNi",
-        "1601308671932",
-        "custom_liquid_XQrHGw"
+        "1601308671932"
       ],
       "settings": {
         "lower_menu": "bottom-footer",
