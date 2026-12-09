@@ -2991,3 +2991,11 @@ h2.bundle-product-title {
 .template-suffix-corporate-gifting .collapsible-tabs__heading,
 .template-suffix-corporate-gifting .section-contact-form h2 { font-size: var(--lll-text-h2); line-height: 1.2; font-weight: 600; text-transform: none; }
 .template-suffix-corporate-gifting .section-multi-column .hometitle { margin-bottom: 32px; }
+
+/* Corporate gifting: tighter gap between header and hero (2026-12-09) */
+.template-suffix-corporate-gifting .shopify-section[id$="__crumbs"] { margin-bottom: 0; }
+.template-suffix-corporate-gifting .shopify-section[id$="__crumbs"] .page-header { padding-bottom: 0; }
+.template-suffix-corporate-gifting .hgg-hero { padding-top: 16px; }
+@media (min-width: 768px) {
+  .template-suffix-corporate-gifting .hgg-hero__img { aspect-ratio: 1 / 1; }
+}
